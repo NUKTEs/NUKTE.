@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07101e">
+  <meta name="description" content="Демонстрационная цифровая страница NUKTE для бизнеса: NFC и QR-действия для гостей.">
+  <title>NUKTE — интерактивная демонстрация</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#07101e;--panel:#0d1929;--panel2:#122238;--cream:#f4ddca;--cream2:#ffe9d6;--text:#f8f5f1;--muted:#a6b1bf;--line:rgba(244,221,202,.15);--green:#b2d9c9;--max:1130px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 12%,#13243a 0,transparent 38%),var(--bg);color:var(--text);font-family:"DM Sans",Arial,sans-serif;min-height:100vh}button{font:inherit;color:inherit;touch-action:manipulation}a{color:inherit;text-decoration:none}button,a,label{-webkit-tap-highlight-color:transparent}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}button:focus-visible,a:focus-visible{outline:3px solid #b2d9c9;outline-offset:3px}button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+    header{height:60px;border-bottom:1px solid rgba(255,255,255,.07);background:#07101edd;backdrop-filter:blur(14px)}.topbar{height:100%;display:flex;align-items:center}.brand{display:flex;align-items:center;gap:13px}.brand svg{width:30px;height:26px}.brand b{font:600 16px Manrope,sans-serif;letter-spacing:.25em}
+    main{padding:14px 0 36px}.intro{display:none}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--cream);text-transform:uppercase}.demo-grid{display:block}.business{width:100%;max-width:760px;margin:0 auto}
+    .pitch{position:sticky;top:22px}.pitch-card{position:relative;overflow:hidden;padding:27px 26px 25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#101f32,#0a1422)}.pitch-card:after{content:"";position:absolute;right:-104px;bottom:-160px;width:280px;height:280px;border:1px solid rgba(244,221,202,.1);border-radius:50%;box-shadow:0 0 0 25px rgba(244,221,202,.025),0 0 0 54px rgba(244,221,202,.018);pointer-events:none}.pitch-logo{display:flex;align-items:center;gap:9px;color:var(--cream);font:600 12px Manrope,sans-serif;letter-spacing:.19em}.pitch-logo svg{width:24px}.pitch-card h2{position:relative;z-index:1;margin:37px 0 12px;font:600 27px/1.18 Manrope,sans-serif;letter-spacing:-.035em}.pitch-card>p{position:relative;z-index:1;margin:0;color:#aab5c1;font-size:13px;line-height:1.7}.pitch-divider{height:1px;background:var(--line);margin:24px 0 20px}.pitch-points{position:relative;z-index:1;display:grid;gap:12px}.pitch-point{display:flex;align-items:flex-start;gap:10px;color:#d6dce3;font-size:12px;line-height:1.5}.point-check{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#b2d9c91e;color:var(--green);font-size:11px}.nfc-card{position:relative;z-index:1;margin-top:25px;aspect-ratio:1.8;border-radius:15px;border:1px solid rgba(244,221,202,.4);padding:16px 17px;background:radial-gradient(ellipse at 12% 120%,#17304c,transparent 48%),radial-gradient(ellipse at 95% 0,#17304a,transparent 44%),linear-gradient(140deg,#091422,#030811);box-shadow:0 16px 40px #0005}.nfc-card:after{content:"";position:absolute;right:-22px;top:-41px;width:108px;height:87px;border:1px solid rgba(244,221,202,.13);border-radius:50%;transform:rotate(30deg)}.nfc-card span{font:600 13px Manrope,sans-serif;letter-spacing:.22em;color:var(--cream)}.nfc-card small{position:absolute;bottom:15px;left:17px;color:#d8cabc;font-size:8px;letter-spacing:.08em}.nfc-symbol{position:absolute;right:18px;bottom:12px;color:var(--cream);font-size:19px;letter-spacing:-.14em}
+    .business{overflow:hidden;border:1px solid rgba(244,221,202,.2);border-radius:22px;background:#f3f0eb;color:#152135;box-shadow:0 28px 90px rgba(0,0,0,.36)}.cover{position:relative;min-height:165px;padding:18px 21px;background:radial-gradient(ellipse at 8% 118%,#1e354c,transparent 50%),radial-gradient(ellipse at 96% -10%,#314962,transparent 44%),linear-gradient(140deg,#102138,#0b1726);color:#fff}.cover:after{content:"";position:absolute;right:-70px;top:-120px;width:280px;height:230px;border:1px solid #f4ddca22;border-radius:50%;box-shadow:0 0 0 24px #f4ddca0a,0 0 0 50px #f4ddca08}.cover-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center}.sample-badge{padding:6px 9px;border:1px solid #ffffff32;border-radius:99px;color:#f4ddca;font-size:9px;letter-spacing:.09em;text-transform:uppercase}.switcher{display:flex;padding:3px;background:#0005;border:1px solid #ffffff1d;border-radius:99px}.switcher button{border:0;border-radius:99px;padding:7px 11px;background:transparent;color:#d0d5dc;font-size:10px;cursor:pointer;transition:.2s}.switcher button[aria-pressed="true"]{background:var(--cream);color:#132033}.business-head{position:relative;z-index:1;display:flex;align-items:end;justify-content:space-between;gap:10px;margin-top:36px}.biz-label{color:#f4ddca;font-size:9px;letter-spacing:.14em;text-transform:uppercase}.business-head h2{margin:5px 0 2px;font:600 23px/1.1 Manrope,sans-serif}.biz-meta{color:#d0d7df;font-size:10px}.open-now{display:flex;align-items:center;gap:6px;color:#d8e6dc;font-size:10px;white-space:nowrap}.open-now:before{content:"";width:6px;height:6px;border-radius:50%;background:#a9d3b8;box-shadow:0 0 9px #a9d3b8}
+    .business-body{padding:19px 20px 18px}.greeting{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.greeting h3{margin:0;font:700 14px Manrope,sans-serif}.greeting span{font-size:10px;color:#748091}.action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.action{display:flex;align-items:center;gap:11px;min-height:59px;padding:10px 12px;border:1px solid #e5e0da;border-radius:13px;background:#fff;text-align:left;cursor:pointer;color:#192638;transition:transform .16s,border-color .16s,box-shadow .16s}.action:hover{transform:translateY(-2px);border-color:#ccb8a7;box-shadow:0 7px 16px #1825370d}.action .ico{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#f3e9df;color:#263951}.ico svg{width:17px;height:17px}.action strong{display:block;font-size:11px;font-weight:700;line-height:1.3}.action small{display:block;margin-top:2px;color:#87909c;font-size:9px;line-height:1.3}.action.primary{border-color:#12253b;background:#13263d;color:#fff}.action.primary .ico{background:#ffffff17;color:var(--cream)}.action.primary small{color:#bdc8d3}
+    .subhead{display:flex;align-items:center;gap:9px;margin:20px 0 10px;color:#778394;font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.subhead:after{content:"";height:1px;flex:1;background:#e1ddd7}.quick-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.quick-link{min-height:54px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;border:1px solid #e5e0da;border-radius:11px;background:#fff;color:#354256;font-size:10px;cursor:pointer;transition:.15s}.quick-link:hover{background:#f7f1eb;border-color:#ccb8a7}.quick-link svg{width:15px;height:15px}.business-footer{display:flex;justify-content:space-between;gap:10px;margin-top:15px;padding-top:13px;border-top:1px solid #e7e2dc;color:#778394;font-size:9px}.business-footer button{padding:0;border:0;background:none;color:#435267;font-size:9px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+    dialog{width:min(410px,calc(100% - 30px));max-height:min(80vh,660px);padding:0;border:1px solid #ffffff22;border-radius:19px;background:#111f31;color:var(--text);box-shadow:0 30px 100px #0009}dialog::backdrop{background:#020711b8;backdrop-filter:blur(5px)}.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:21px 21px 13px;border-bottom:1px solid #ffffff12}.modal-kicker{color:var(--cream);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.modal-head h2{margin:5px 0 0;font:600 20px Manrope,sans-serif;letter-spacing:-.03em}.close{display:grid;place-items:center;width:29px;height:29px;border:1px solid #ffffff25;border-radius:50%;background:transparent;color:#d6dde5;font-size:17px;cursor:pointer}.modal-body{padding:17px 21px 21px;color:#b6c0cc;font-size:13px;line-height:1.65}.modal-body p{margin:0 0 13px}.modal-body p:last-child{margin-bottom:0}.modal-body strong{color:#f2eee8}.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.modal-btn{border:1px solid #ffffff26;border-radius:10px;padding:10px 13px;background:#182940;color:#f7f2ed;font-size:11px;font-weight:600;cursor:pointer}.modal-btn.primary{border-color:var(--cream);background:var(--cream);color:#132033}.modal-btn:hover{filter:brightness(1.08)}.menu-list{display:grid;gap:8px;margin:13px 0}.menu-item{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #ffffff13;border-radius:10px;background:#ffffff06}.menu-item span{color:#eef0f2}.menu-item b{color:var(--cream);white-space:nowrap;font-size:11px}.service-list,.staff-list{display:grid;gap:8px;margin:13px 0}.service-choice,.staff-choice{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid #ffffff19;border-radius:11px;background:#ffffff07;cursor:pointer}.service-choice input,.staff-choice input{width:18px;height:18px;flex:none;margin:0;accent-color:#f4ddca}.service-choice span,.staff-choice span{flex:1}.service-choice strong,.staff-choice strong{display:block;color:#f3f1ed;font-size:12px}.service-choice small,.staff-choice small{display:block;color:#94a1b1;font-size:10px}.service-choice>b,.staff-choice>b{color:var(--cream);font-size:11px;white-space:nowrap}.cart-total,.staff-number{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;border-top:1px solid #ffffff16;color:#bdc6d1;font-size:12px}.cart-total strong,.staff-number strong{color:#fff}.staff-number{display:block}.staff-number strong{display:block;margin-top:3px}.form-error{color:#ffb7a8;font-size:11px}.modal-body label[for]{display:block;margin-top:10px;color:#d2d9e1;font-size:11px}.modal-body select{width:100%;margin-top:7px;padding:11px 12px;border:1px solid #ffffff24;border-radius:10px;background:#091421;color:#fff;font:inherit;font-size:12px}.stars{display:flex;gap:7px;margin:12px 0}.star{padding:0;border:0;background:none;color:#667487;font-size:28px;cursor:pointer}.star.selected{color:var(--cream)}textarea,input{width:100%;margin:7px 0 0;padding:11px 12px;border:1px solid #ffffff24;border-radius:10px;background:#091421;color:#fff;font:inherit;font-size:12px;outline:none}textarea:focus,input:focus,select:focus{border-color:#f4ddca88}input[type="date"]{color-scheme:dark}textarea{min-height:90px;resize:vertical}
+    @media(max-width:800px){.demo-grid{max-width:760px;margin:auto}.pitch{display:none}.business{max-width:760px}.business-body{padding:21px 20px}.action{min-height:66px}.quick-link{min-height:57px}}
+    @media(max-width:540px){.wrap{width:calc(100% - 20px)}header{height:52px}.brand b{font-size:14px}.brand svg{width:26px}main{padding:9px 0 18px}.business{border-radius:17px}.cover{min-height:144px;padding:13px 13px 15px}.sample-badge{display:none}.switcher button{padding:7px 10px;font-size:10px}.business-head{margin-top:24px}.business-head h2{font-size:21px}.biz-label{font-size:8px}.biz-meta{font-size:10px}.business-body{padding:15px 12px 13px}.greeting{margin-bottom:12px}.greeting h3{font-size:14px}.greeting span{font-size:9px}.action-grid{gap:8px}.action{gap:9px;min-height:62px;padding:9px}.action .ico{width:34px;height:34px}.action strong{font-size:11px}.action small{font-size:9px}.subhead{margin:16px 0 8px}.quick-links{gap:7px}.quick-link{gap:5px;min-height:52px;font-size:9px}.quick-link svg{width:14px}.business-footer{margin-top:12px;padding-top:10px;font-size:9px}.business-footer button{font-size:9px}}
+    @media(hover:none),(pointer:coarse){button,a,label{-webkit-tap-highlight-color:transparent!important}button:focus,button:focus-visible,button:active,a:focus,a:focus-visible,a:active{outline:none!important;box-shadow:none!important}}
+  .brand-dot{font-weight:800;letter-spacing:0;margin-left:6px}
+  </style>
+</head>
+<body>
+  <header id="top"><div class="wrap topbar">
+    <a class="brand" href="#top" aria-label="NUKTE"><svg viewBox="0 0 44 36" fill="none" aria-hidden="true"><path d="M3 27.5 15.8 8.3a5.7 5.7 0 0 1 9.1-.5L39 25.2a2.7 2.7 0 0 1-2.1 4.4h-6.2l-9.4-11-7.8 11H5.2a2.7 2.7 0 0 1-2.2-4.2Z" fill="#F4DDCA"/><circle cx="40" cy="6" r="4" fill="#F4DDCA"/><path d="m14 12 8.1 9.4" stroke="#07101E" stroke-opacity=".55" stroke-width="3.1" stroke-linecap="round"/></svg><b>NUKTE<span class="brand-dot">.</span></b></a>
+  </div></header>
+  <main class="wrap">
+    <div class="demo-grid">
+      <section class="business" aria-label="Страница заведения">
+        <div class="cover"><div class="cover-top"><span></span><div class="switcher" aria-label="Выберите тип бизнеса"><button type="button" data-kind="cafe" aria-pressed="true">Кафе</button><button type="button" data-kind="salon" aria-pressed="false">Салон</button></div></div><div class="business-head"><div><div class="biz-label" id="bizType">COFFEE · KITCHEN</div><h2 id="bizName">Кофейня Forma</h2><div class="biz-meta" id="bizMeta">Завтраки · кофе · десерты</div></div><div class="open-now">Открыто</div></div></div>
+        <div class="business-body"><div class="greeting"><h3 id="actionHeading">Чем можем помочь?</h3><span id="businessLocation">Рады видеть вас</span></div>
+          <div class="action-grid" id="actionGrid"></div>
+          <div class="subhead">Полезное</div><div class="quick-links" id="quickLinks"></div>
+          <div class="business-footer"><span>Цифровой сервис NUKTE</span><span>© NUKTE</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="actionDialog" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="modal-kicker" id="modalKicker">NUKTE · СЕРВИС</div><h2 id="modalTitle">Действие</h2></div><button class="close" type="button" aria-label="Закрыть окно">×</button></div><div class="modal-body" id="modalBody"></div></dialog>
+  <script>
+    // Подставьте данные конкретного заведения и сотрудников перед публикацией.
+    const BUSINESS={
+      whatsappNumber:'', phoneNumber:'', instagramUrl:'', twoGisReviewsUrl:'', twoGisInfoUrl:'',
+      wifiName:'FORMA_GUEST', wifiPassword:'forma-demo',
+      staff:[
+        {name:'Алия',role:'Официант',bank:'Kaspi',phone:'',paymentUrl:''},
+        {name:'Данияр',role:'Бариста',bank:'Kaspi',phone:'',paymentUrl:''}
+      ]
+    };
+    const services=[
+      {id:'cut',name:'Стрижка',duration:45,price:8000},
+      {id:'style',name:'Укладка',duration:40,price:6000},
+      {id:'care',name:'Уход для волос',duration:60,price:12000},
+      {id:'consult',name:'Консультация мастера',duration:30,price:0}
+    ];
+    const cafeActions=[
+      {id:'menu',icon:'menu',title:'Меню',sub:'Блюда и напитки',primary:true},
+      {id:'tip',icon:'tip',title:'Чаевые сотруднику',sub:'Выбрать сотрудника'},
+      {id:'review',icon:'star',title:'Отзыв на 2GIS',sub:'Открыть страницу отзывов',url:'reviews'},
+      {id:'rating',icon:'message',title:'Отзыв о сервисе',sub:'Написать в WhatsApp'},
+      {id:'feedback',icon:'message',title:'Идея или жалоба',sub:'Сообщить заведению'}
+    ];
+    const salonActions=[
+      {id:'services',icon:'menu',title:'Услуги и цены',sub:'Выбрать услуги',primary:true},
+      {id:'consult',icon:'chat',title:'Консультация мастера',sub:'Задать вопрос в WhatsApp'},
+      {id:'review',icon:'star',title:'Отзыв на 2GIS',sub:'Открыть страницу отзывов',url:'reviews'},
+      {id:'rating',icon:'message',title:'Отзыв о визите',sub:'Написать в WhatsApp'},
+      {id:'feedback',icon:'message',title:'Идея или жалоба',sub:'Сообщить салону'}
+    ];
+    const quick=[
+      {id:'wifi',icon:'wifi',title:'Wi-Fi'},
+      {id:'info',icon:'pin',title:'Адрес · 2GIS',url:'info'},
+      {id:'whatsapp',icon:'chat',title:'WhatsApp'},
+      {id:'social',icon:'social',title:'Instagram',url:'instagram'},
+      {id:'call',icon:'phone',title:'Позвонить',url:'phone'},
+      {id:'about',icon:'info',title:'О заведении'}
+    ];
+    const paths={menu:'<path d="M4 5h16v14H4zM8 9h8m-8 4h5"/>',tip:'<path d="M12 3v18m-6-6 6 6 6-6M5 5h14"/>',star:'<path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',message:'<path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1-4.3a7.5 7.5 0 1 1 16-3.2Z"/><path d="M9 11h6m-6 3h4"/>',wifi:'<path d="M5 9a11 11 0 0 1 14 0M8 12a6.5 6.5 0 0 1 8 0m-5 4h.01"/><circle cx="12" cy="18" r="1"/>',pin:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',chat:'<path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1-4.3a7.5 7.5 0 1 1 16-3.2Z"/>',social:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><path d="M17.5 6.8h.01"/>',phone:'<path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-7-7l3-2-2-5Z"/>',calendar:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 4h.01M13 14h.01"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>'};
+    const icon=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.info}</svg>`;
+    const actionGrid=document.querySelector('#actionGrid'),quickLinks=document.querySelector('#quickLinks'),dialog=document.querySelector('#actionDialog');
+    let kind='cafe',selectedRating=0,selectedTip=10,selectedStaff=0,selectedServices=new Set();
+    const wa=(message)=>`https://wa.me/${BUSINESS.whatsappNumber.replace(/\D/g,'')}?text=${encodeURIComponent(message)}`;
+    const businessName=()=>kind==='cafe'?'Кофейня Forma':'Салон NÓR';
+    function phoneHref(){return BUSINESS.phoneNumber?`tel:${BUSINESS.phoneNumber.replace(/[^+\d]/g,'')}`:''}
+    function directHref(url){if(url==='reviews')return BUSINESS.twoGisReviewsUrl;if(url==='info')return BUSINESS.twoGisInfoUrl;if(url==='instagram')return BUSINESS.instagramUrl;if(url==='phone')return phoneHref();return ''}
+    function render(){
+      const cafe=kind==='cafe';
+      document.querySelector('#bizType').textContent=cafe?'COFFEE · KITCHEN':'BEAUTY · CARE';
+      document.querySelector('#bizName').textContent=cafe?'Кофейня Forma':'Салон NÓR';
+      document.querySelector('#bizMeta').textContent=cafe?'Завтраки · кофе · десерты':'Уход · стиль · внимание';
+      document.querySelector('#actionHeading').textContent=cafe?'Чем можем помочь?':'Ваш следующий визит';
+      document.querySelector('#businessLocation').textContent='Рады видеть вас';
+      document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));
+      const actions=cafe?cafeActions:salonActions;
+      actionGrid.innerHTML=actions.map(a=>{const href=a.url&&directHref(a.url);const action=a.url&&!href?`setup-${a.url}`:a.id;const content=`<span class="ico">${icon(a.icon)}</span><span><strong>${a.title}</strong><small>${a.url&&!href?'Добавьте ссылку заведения':a.sub}</small></span>`;return href?`<a class="action ${a.primary?'primary':''}" href="${href}" ${a.url==='phone'?'':'target="_blank" rel="noopener noreferrer"'}>${content}</a>`:`<button class="action ${a.primary?'primary':''}" type="button" data-action="${action}">${content}</button>`}).join('');
+      quickLinks.innerHTML=quick.map(a=>{const href=a.url&&directHref(a.url);return href?`<a class="quick-link" href="${href}" ${a.url==='phone'?'':'target="_blank" rel="noopener noreferrer"'}>${icon(a.icon)}${a.title}</a>`:`<button class="quick-link" type="button" data-action="${a.url?`setup-${a.url}`:a.id}">${icon(a.icon)}${a.title}</button>`}).join('');
+    }
+    function box(title,body){document.querySelector('#modalTitle').textContent=title;document.querySelector('#modalBody').innerHTML=body;if(!dialog.open)dialog.showModal()}
+    function options(items){return `<div class="modal-actions">${items.map(x=>`<button class="modal-btn ${x.primary?'primary':''}" type="button" data-modal-action="${x.id}">${x.label}</button>`).join('')}</div>`}
+    function servicePicker(step='services'){
+      if(step==='services'){
+        const total=services.filter(s=>selectedServices.has(s.id)).reduce((n,s)=>n+s.price,0);
+        const rows=services.map(s=>`<label class="service-choice"><input type="checkbox" data-service="${s.id}" ${selectedServices.has(s.id)?'checked':''}><span><strong>${s.name}</strong><small>${s.duration} мин · ${s.price?s.price.toLocaleString('ru-RU')+' ₸':'бесплатно'}</small></span><b>${s.price?s.price.toLocaleString('ru-RU')+' ₸':'—'}</b></label>`).join('');
+        box('Выберите услуги',`<p>Отметьте услуги для записи. Их список и цены можно настроить под салон.</p><div class="service-list">${rows}</div><div class="cart-total"><span>Итого</span><strong>${total.toLocaleString('ru-RU')} ₸</strong></div>${options([{id:'service-next',label:'Выбрать дату и время',primary:true}])}`);
+        return;
+      }
+      const today=new Date(),localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+      const chosen=services.filter(s=>selectedServices.has(s.id));
+      if(!chosen.length){servicePicker('services');return}
+      box('Дата и время визита',`<p>Выберите удобное время — мы подготовим сообщение для записи.</p><div class="menu-list">${chosen.map(s=>`<div class="menu-item"><span>${s.name}</span><b>${s.price?s.price.toLocaleString('ru-RU')+' ₸':'Бесплатно'}</b></div>`).join('')}</div><label for="visitDate">Дата</label><input id="visitDate" type="date" min="${localDate}"><label for="visitTime">Время</label><select id="visitTime"><option value="">Выберите время</option>${['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'].map(t=>`<option>${t}</option>`).join('')}</select>${options([{id:'booking-send',label:'Продолжить в WhatsApp',primary:true},{id:'service-back',label:'Изменить услуги'}])}`);
+    }
+    function tipPicker(){
+      const rows=BUSINESS.staff.map((s,i)=>`<label class="staff-choice"><input type="radio" name="staff" data-staff="${i}" ${i===selectedStaff?'checked':''}><span><strong>${s.name}</strong><small>${s.role}</small></span><b>${s.bank}</b></label>`).join('');
+      const person=BUSINESS.staff[selectedStaff]||BUSINESS.staff[0];
+      const bankButton=person?.paymentUrl?[{id:'staff-bank',label:`Открыть ${person.bank}`}]:[];
+      box('Чаевые сотруднику',`<p>Выберите сотрудника и переведите чаевые по его личному номеру в указанном банке.</p><div class="staff-list">${rows}</div><div class="staff-number"><span>Номер ${person?.bank||'банка'}</span><strong>${person?.phone||'Номер добавит владелец'}</strong></div>${options([{id:'copy-staff',label:'Скопировать номер',primary:true},...bankButton])}<p class="demo-note">Добавьте личные номера сотрудников; при наличии внесите ссылку перевода в приложение банка.</p>`);
+    }
+    const menuItems=`<div class="menu-list"><div class="menu-item"><span>Капучино</span><b>1 400 ₸</b></div><div class="menu-item"><span>Фильтр-кофе</span><b>1 200 ₸</b></div><div class="menu-item"><span>Завтрак Forma</span><b>3 900 ₸</b></div><div class="menu-item"><span>Чизкейк</span><b>1 800 ₸</b></div></div>`;
+    function openAction(id){
+      const cafe=kind==='cafe';
+      if(id==='menu'){box('Меню кофейни',`${menuItems}<p>Состав и цены редактируются для конкретного заведения.</p>`);return}
+      if(id.startsWith('setup-')){const key=id.slice(6);const fields={reviews:['Ссылка на отзывы 2GIS','twoGisReviewsUrl'],info:['Ссылка на карточку 2GIS','twoGisInfoUrl'],instagram:['Ссылка Instagram','instagramUrl'],phone:['Номер телефона','phoneNumber']};const [label,field]=fields[key]||['Ссылка заведения',''];box('Нужно добавить данные',`<p>${label} ещё не указана. Добавьте её в объект <strong>BUSINESS</strong> в начале скрипта страницы.</p>${field?`<p>Поле: <strong>${field}</strong></p>`:''}`);return}
+      if(id==='tip'){selectedStaff=0;tipPicker();return}
+      if(id==='services'||id==='booking'){selectedServices=new Set();servicePicker('services');return}
+      if(id==='rating'){selectedRating=0;box('Отзыв о визите',`<p>Оцените обслуживание — оценка добавится в готовое сообщение WhatsApp.</p><div class="stars" role="group" aria-label="Оценка от 1 до 5">${[1,2,3,4,5].map(n=>`<button type="button" class="star" data-rating="${n}" aria-label="${n} из 5">★</button>`).join('')}</div><div id="ratingText">Выберите оценку</div>${options([{id:'rating-send',label:'Продолжить в WhatsApp',primary:true}])}`);return}
+      if(id==='feedback'||id==='consult'){box(id==='consult'?'Вопрос мастеру':'Идея или жалоба',`<p>${id==='consult'?'Напишите вопрос — он откроется готовым сообщением в WhatsApp.':'Сообщение откроется в WhatsApp, чтобы команда могла помочь.'}</p><textarea id="feedbackText" placeholder="Напишите сообщение..."></textarea>${options([{id:'feedback-send',label:'Продолжить в WhatsApp',primary:true}])}`);return}
+      if(id==='wifi'){box('Подключение к Wi-Fi',`<p>Сеть: <strong>${BUSINESS.wifiName}</strong><br>Пароль: <strong>${BUSINESS.wifiPassword}</strong></p>${options([{id:'wifi-copy',label:'Скопировать пароль',primary:true}])}`);return}
+      if(id==='whatsapp'){window.open(wa(`Здравствуйте! Подскажите, пожалуйста, по заведению «${businessName()}».`),'_blank','noopener');return}
+      if(id==='about'){box('О заведении',`<p>${cafe?'Forma — кофейня для спокойного утра, хорошего кофе и встреч.':'NÓR — салон ухода и красоты, где забота начинается с внимания к деталям.'}</p><p>Контакты и описание можно заменить данными заведения.</p>`);return}
+    }
+    document.addEventListener('click',async e=>{
+      const kindBtn=e.target.closest('[data-kind]');if(kindBtn){kind=kindBtn.dataset.kind;render();return}
+      const action=e.target.closest('[data-action]');if(action){openAction(action.dataset.action);return}
+      if(e.target.closest('.close')){dialog.close();return}
+      const staff=e.target.closest('[data-staff]');if(staff){selectedStaff=Number(staff.dataset.staff);document.querySelectorAll('[data-staff]').forEach(x=>x.checked=Number(x.dataset.staff)===selectedStaff);const person=BUSINESS.staff[selectedStaff];document.querySelector('.staff-number span').textContent=`Номер ${person.bank}`;document.querySelector('.staff-number strong').textContent=person.phone||'Номер добавит владелец';return}
+      const rating=e.target.closest('[data-rating]');if(rating){selectedRating=Number(rating.dataset.rating);document.querySelectorAll('[data-rating]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.rating)<=selectedRating));document.querySelector('#ratingText').textContent=`Ваша оценка: ${selectedRating} из 5`;return}
+      const modal=e.target.closest('[data-modal-action]');if(!modal)return;
+      const id=modal.dataset.modalAction;
+      if(id==='service-next'){selectedServices=new Set([...document.querySelectorAll('[data-service]:checked')].map(x=>x.dataset.service));if(!selectedServices.size){if(!document.querySelector('.form-error'))document.querySelector('.service-list').insertAdjacentHTML('beforebegin','<p class="form-error">Выберите хотя бы одну услугу.</p>');return}servicePicker('datetime')}
+      else if(id==='service-back')servicePicker('services');
+      else if(id==='booking-send'){const date=document.querySelector('#visitDate')?.value,time=document.querySelector('#visitTime')?.value;if(!date){document.querySelector('#visitDate')?.focus();return}if(!time){document.querySelector('#visitTime')?.focus();return}const chosen=services.filter(s=>selectedServices.has(s.id));const total=chosen.reduce((n,s)=>n+s.price,0);const text=`Здравствуйте! Хочу записаться в ${businessName()}. Услуги: ${chosen.map(s=>s.name).join(', ')}. Дата: ${date}, время: ${time}. Итого: ${total.toLocaleString('ru-RU')} ₸.`;window.open(wa(text),'_blank','noopener')}
+      else if(id==='copy-staff'){const person=BUSINESS.staff[selectedStaff];if(!person?.phone){box('Номер сотрудника не добавлен',`<p>В настройках страницы укажите личный номер ${person?.name||'сотрудника'} и банк (${person?.bank||'например, Kaspi'}).</p>`);return}try{await navigator.clipboard.writeText(person.phone);box('Номер скопирован',`<p>Номер ${person.bank} сотрудника ${person.name} скопирован. Откройте банковское приложение и выполните перевод.</p>`)}catch{box('Номер для перевода',`<p><strong>${person.phone}</strong><br>${person.bank} · ${person.name}</p>`)}}
+      else if(id==='staff-bank'){const person=BUSINESS.staff[selectedStaff];if(person?.paymentUrl)window.open(person.paymentUrl,'_blank','noopener')}
+      else if(id==='rating-send'){if(!selectedRating){document.querySelector('#ratingText').textContent='Сначала выберите оценку';return}window.open(wa(`Здравствуйте! Хочу оставить отзыв о своём визите. Оценка: ${selectedRating} из 5.`),'_blank','noopener')}
+      else if(id==='feedback-send'){const text=document.querySelector('#feedbackText')?.value?.trim();if(!text){document.querySelector('#feedbackText')?.focus();return}window.open(wa(`Здравствуйте! ${text}`),'_blank','noopener')}
+      else if(id==='wifi-copy'){try{await navigator.clipboard.writeText(BUSINESS.wifiPassword);box('Пароль скопирован',`<p>Пароль <strong>${BUSINESS.wifiPassword}</strong> скопирован.</p>`)}catch{box('Подключение к Wi-Fi',`<p>Сеть: <strong>${BUSINESS.wifiName}</strong><br>Пароль: <strong>${BUSINESS.wifiPassword}</strong></p>`)}}
+    });
+    document.addEventListener('change',e=>{if(e.target.matches('[data-service]')){selectedServices=new Set([...document.querySelectorAll('[data-service]:checked')].map(x=>x.dataset.service));const total=services.filter(s=>selectedServices.has(s.id)).reduce((n,s)=>n+s.price,0);const totalEl=document.querySelector('.cart-total strong');if(totalEl)totalEl.textContent=`${total.toLocaleString('ru-RU')} ₸`}});
+    render();
+  </script>
+</body>
+</html>
+
+
+
+
